@@ -7,4 +7,4 @@
 
 
 ## Полезные ссылки:
-[Репозиторий лабороторной]([https://github.com/ITMOPython-2022/Lab-4](https://github.com/ITMOPython-2022/Lab-5))
+[Репозиторий лабороторной](https://github.com/ITMOPython-2022/Lab-5)
