@@ -11,6 +11,14 @@ def task1():
     #print(ans1)
 
 
+def task2():
+    with open("task2.html", 'r') as f:
+        text = f.read()
+    a = re.findall(r'[1-9][0-9]*px', text)
+    b = re.findall(r'[1-9][0-9]*x[1-9][0-9]*', text)
+    print(a,b)
+
 
 if __name__ == "__main__":
     task1()
+    task2()
