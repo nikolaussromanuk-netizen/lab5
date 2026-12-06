@@ -1,6 +1,7 @@
 import re
 import csv
 
+
 def task1():
     print("--------- 1 Задание -----------\n")
     with open("task1-en.txt", 'r') as f:
@@ -42,8 +43,43 @@ def task3():
         w.writerow(['ID', 'Фамилия', 'Электронная почта', 'Дата регистрации', 'Сайт'])
         for i in range(n):
             w.writerow([*ids[i].split(), names[i], emails[i], dates[i], sites[i]])
+    print('Решение добавлено в файлы')
+
+
+def task4():
+    print("--------- 4 Задание -----------\n")
+    with open('task_add.txt', 'r') as f:
+        text = f.read()
+
+    dates1 = re.findall(
+        r'(?<![a-zA-Z0-9])\d{2}[./-]\d{2}[./-]\d{4}(?![a-zA-Z0-9])',
+        text
+    )
+    dates2 = re.findall(
+        r'(?<![a-zA-Z0-9])\d{4}[./-]\d{2}[./-]\d{2}(?![a-zA-Z0-9])',
+        text
+    )
+    dates = dates1 + dates2
+
+
+    numberes = re.findall(
+        r'(?<![a-zA-Z0-9])\+\d[\d\-()]{9,18}\d(?![a-zA-Z0-9])',
+        text
+    )
+
+    files = re.findall(
+        r'(?<![a-zA-Z0-9])[a-zA-Z0-9_-]+\.[a-zA-Z0-9]{1,10}(?![a-zA-Z0-9])',
+        text
+    )
+
+
+    print('Даты:', dates)
+    print('Номера телефонов:', numberes)
+    print('Файлы:', files)
+
 
 if __name__ == "__main__":
     task1()
     task2()
     task3()
+    task4()
